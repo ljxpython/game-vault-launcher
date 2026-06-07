@@ -4,6 +4,10 @@ GameVault Launcher 是一个面向 Windows 的本地游戏启动器，用来集�
 
 它适合游戏目录很多、Steam 和非 Steam 游戏混在一起、想按分类快速查找的人。项目重点不是下载、安装或管理云数据，而是把本机已有游戏库变成一个清晰、可搜索、可维护的本地平台。
 
+## 演示视频
+
+[![GameVault Launcher Demo](https://img.youtube.com/vi/jcgcV1L0dJo/maxresdefault.jpg)](https://youtu.be/jcgcV1L0dJo)
+
 ## 项目亮点
 
 - 本地优先：数据保存在用户自己的电脑上，不依赖云服务。
