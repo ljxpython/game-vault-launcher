@@ -1,0 +1,261 @@
+<Window x:Class="GameLauncher.App.Views.GameEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="游戏编辑"
+        Width="780"
+        Height="760"
+        MinWidth="720"
+        MinHeight="680"
+        WindowStartupLocation="CenterOwner"
+        Background="#101214"
+        FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="#171A1F" />
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#2C323A" />
+        <SolidColorBrush x:Key="TextBrush" Color="#F2F4F7" />
+        <SolidColorBrush x:Key="SubtleTextBrush" Color="#AAB2BF" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#0F1115" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="CaretBrush" Value="#4CC2FF" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#0F1115" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource SubtleTextBrush}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#242A33" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock x:Name="DialogTitleText"
+                       Text="游戏编辑"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6" />
+            <TextBlock Text="目录路径是唯一键。保存时会自动推导根目录、文件夹名和唯一键。启动方式留空时会按目录自动识别。"
+                       Foreground="{StaticResource SubtleTextBrush}"
+                       FontSize="13" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16"
+                        Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,12">
+                            <TextBlock Text="游戏名称" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <TextBox x:Name="DisplayNameInput" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="12,0,0,12">
+                            <TextBlock Text="分类" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <ComboBox x:Name="CategoryInput"
+                                      IsEditable="True"
+                                      IsTextSearchEnabled="False" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                            <TextBlock Text="游戏目录" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="FullPathInput" />
+                                <Button Grid.Column="1"
+                                        Content="浏览目录"
+                                        Click="OnBrowseFullPathClick"
+                                        Margin="10,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal">
+                            <CheckBox x:Name="FavoriteInput" Content="收藏" Margin="0,0,16,0" />
+                            <CheckBox x:Name="RestrictedInput" Content="受限内容" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16"
+                        Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,12">
+                            <TextBlock Text="启动方式" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <ComboBox x:Name="LaunchTypeInput"
+                                      SelectionChanged="OnLaunchTypeSelectionChanged"
+                                      DisplayMemberPath="Label"
+                                      SelectedValuePath="Value" />
+                            <TextBlock x:Name="LaunchHintText"
+                                       Foreground="{StaticResource SubtleTextBrush}"
+                                       FontSize="12"
+                                       Margin="0,8,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="12,0,0,12">
+                            <TextBlock Text="Steam AppId" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <TextBox x:Name="SteamAppIdInput" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                            <TextBlock Text="本地 exe 路径" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="ExePathInput" />
+                                <Button Grid.Column="1"
+                                        Content="选择 exe"
+                                        Click="OnBrowseExePathClick"
+                                        Margin="10,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                            <TextBlock Text="工作目录" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="WorkingDirectoryInput" />
+                                <Button Grid.Column="1"
+                                        Content="使用游戏目录"
+                                        Click="OnUseGameDirectoryClick"
+                                        Margin="10,0,0,0" />
+                                <Button Grid.Column="2"
+                                        Content="浏览目录"
+                                        Click="OnBrowseWorkingDirectoryClick"
+                                        Margin="10,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.ColumnSpan="2">
+                            <TextBlock Text="启动参数" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <TextBox x:Name="LaunchArgumentsInput" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="标签" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <TextBox x:Name="TagsInput" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="备注" Foreground="{StaticResource SubtleTextBrush}" FontSize="12" Margin="0,0,0,8" />
+                            <TextBox x:Name="NotesInput"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     MinHeight="120"
+                                     VerticalScrollBarVisibility="Auto" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="ErrorText"
+                       Grid.Row="0"
+                       Foreground="#FF8E8E"
+                       FontSize="12"
+                       Margin="2,0,0,10" />
+
+            <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Content="取消"
+                        IsCancel="True"
+                        Margin="0,0,10,0" />
+                <Button Content="保存"
+                        IsDefault="True"
+                        Click="OnOkClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

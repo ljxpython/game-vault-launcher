@@ -1,0 +1,265 @@
+<Window x:Class="GameLauncher.App.Views.RootDiscoveryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="自动发现新游戏"
+        Width="960"
+        Height="680"
+        MinWidth="860"
+        MinHeight="620"
+        WindowStartupLocation="CenterOwner"
+        Background="#101214"
+        FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="#171A1F" />
+        <SolidColorBrush x:Key="PanelAltBrush" Color="#1E2229" />
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#2C323A" />
+        <SolidColorBrush x:Key="TextBrush" Color="#F2F4F7" />
+        <SolidColorBrush x:Key="SubtleTextBrush" Color="#AAB2BF" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#6F7A89" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#4CC2FF" />
+        <SolidColorBrush x:Key="SuccessBrush" Color="#53D769" />
+        <SolidColorBrush x:Key="WarningBrush" Color="#FFCC4D" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#0F1115" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#242A33" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="ItemBorder"
+                                Background="#151A20"
+                                BorderBrush="#2C323A"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#1A2B38" />
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#4CC2FF" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#1D2430" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="自动发现新游戏"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6" />
+            <TextBlock Text="按配置里的扫描根目录检查直接子目录，只导入当前库中还不存在的新目录。自动发现导入默认使用目录名作为游戏名，分类可在导入前指定。"
+                       Foreground="{StaticResource SubtleTextBrush}"
+                       FontSize="13" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="扫描根目录"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <ListBox x:Name="RootList"
+                             Grid.Row="1"
+                             SelectionChanged="OnRootSelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding RootPath}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding StatusText}"
+                                               Foreground="{StaticResource SubtleTextBrush}"
+                                               FontSize="12"
+                                               Margin="0,6,0,0" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="{StaticResource PanelAltBrush}"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="发现结果"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,10" />
+                        <TextBlock x:Name="SelectedRootPathText"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   FontSize="13" />
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="1" Margin="0,16,0,12">
+                        <Border Background="#202A35" CornerRadius="4" Padding="10,6" Margin="0,0,8,8">
+                            <TextBlock x:Name="TotalCountText"
+                                       Foreground="{StaticResource SubtleTextBrush}"
+                                       FontSize="12" />
+                        </Border>
+                        <Border Background="#1F2C22" CornerRadius="4" Padding="10,6" Margin="0,0,8,8">
+                            <TextBlock x:Name="NewCountText"
+                                       Foreground="{StaticResource SuccessBrush}"
+                                       FontSize="12" />
+                        </Border>
+                        <Border Background="#332A1D" CornerRadius="4" Padding="10,6" Margin="0,0,8,8">
+                            <TextBlock x:Name="ExistingCountText"
+                                       Foreground="{StaticResource WarningBrush}"
+                                       FontSize="12" />
+                        </Border>
+                    </WrapPanel>
+
+                    <StackPanel Grid.Row="2" Margin="0,0,0,14">
+                        <TextBlock Text="导入分类"
+                                   Foreground="{StaticResource SubtleTextBrush}"
+                                   FontSize="12"
+                                   Margin="0,0,0,8" />
+                        <ComboBox x:Name="CategoryInput"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="False" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="3">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="待导入样例"
+                                   Foreground="{StaticResource SubtleTextBrush}"
+                                   FontSize="12"
+                                   Margin="0,0,0,8" />
+
+                        <Border Grid.Row="1"
+                                Background="#11161B"
+                                BorderBrush="{StaticResource BorderBrushSoft}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <ListBox x:Name="SampleList">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}"
+                                                       Foreground="{StaticResource TextBrush}"
+                                                       FontSize="13" />
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <TextBlock x:Name="SampleHintText"
+                                           Grid.Row="1"
+                                           Foreground="{StaticResource MutedTextBrush}"
+                                           FontSize="12"
+                                           Margin="0,10,0,0" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="ErrorText"
+                       Grid.Row="0"
+                       Foreground="#FF8E8E"
+                       FontSize="12"
+                       Margin="2,0,0,10" />
+
+            <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Content="取消"
+                        IsCancel="True"
+                        Margin="0,0,10,0" />
+                <Button x:Name="ConfirmButton"
+                        Content="导入新发现"
+                        IsDefault="True"
+                        Click="OnOkClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
