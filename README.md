@@ -154,6 +154,10 @@ dotnet publish src\GameLauncher.App\GameLauncher.App.csproj -c Release -r win-x6
 - [测试验收与发布方案](docs/11-测试验收与发布方案.md)
 - [开源隐私清理清单](docs/17-开源隐私清理清单.md)
 
+## 许可证
+
+本项目基于 MIT License 开源，详见 [LICENSE](LICENSE)。
+
 ## 隐私和边界
 
 GameVault Launcher 是应用内管理工具，不是磁盘加密工具。
@@ -183,4 +187,4 @@ GameVault Launcher 是应用内管理工具，不是磁盘加密工具。
 - 更完整的自动化 UI 验收。
 - 真实封面缓存和手动封面选择。
 - 更完整的图标体系。
-- 许可证和开源发布说明。
+- 更完整的开源发布说明。
